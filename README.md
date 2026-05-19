@@ -3,3 +3,8 @@
 
 Explanation:
 The chat server uses an asynchronous background loop to accept multiple incoming client connections and broadcast received messages to all active users via a shared broadcast channel. Each client uses `tokio::select!` to constantly monitor both standard keyboard input and incoming server messages at the same time without blocking. This allows real-time, multi-user communication across completely separate terminal sessions instantly.
+
+## Experiment 2.2
+
+Explanation:
+Changing the network configuration requires updating the listening address in the server and the connection target in the client so they point to the exact same port endpoint. Both applications continue to communicate using the identical unencrypted WebSocket protocol layer (`ws://`).
