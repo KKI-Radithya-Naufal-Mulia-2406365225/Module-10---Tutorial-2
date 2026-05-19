@@ -46,7 +46,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     println!("listening on port 8080");
     loop {
         let (socket, addr) = listener.accept().await?;
-        println!("New connection from {:?}", addr);
+        println!("New connection from Radith's Computer {:?}", addr);
         let bcast_tx = bcast_tx.clone();
         tokio::spawn(async move {
             if let Ok((_, ws_stream)) = ServerBuilder::new().accept(socket).await {
